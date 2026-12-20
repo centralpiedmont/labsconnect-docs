@@ -79,7 +79,7 @@ Only Windows **RDP** desktop sessions deliver guest audio output. If you select 
 For labs that include a DevOps or coding workstation (`DEVOPS_IDE`):
 
 1. In **Lab Workspace** (`/lab`), click the **DevOps IDE (`/ide/`)** tab under **Workspace tools**.
-2. Your browser-based code editor mounts directly at `/ide/` inside the authenticated lab workspace so you can edit scripts, Ansible playbooks, Terraform configs, or application code without leaving your browser.
+2. LabsConnect requests a single-use session ticket and opens your browser-based code editor directly at `/ide/` inside the authenticated lab workspace so you can edit scripts, Ansible playbooks, Terraform configs, or application code without leaving your browser.
 3. Activity inside `/ide/` automatically counts toward keeping your session active so you are not marked idle while coding.
 
 ## Troubleshooting

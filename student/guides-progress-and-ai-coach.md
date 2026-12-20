@@ -4,12 +4,13 @@ Inside **Lab Workspace** (`/lab`), the left pane keeps your instructions, live t
 
 ## Prerequisites
 
-- An active lab session for a course exercise launched from **Dashboard** (`/`), **My Labs** (`/my-labs`), or your LMS.
+- An active lab session for a course exercise launched from **Dashboard** (`/`), **My Labs** (`/my-labs`), or your LMS—either an `ACTIVE` reservation or a reservation-free **always-available** persistent pod assigned to your account.
 
 ## Following the Interactive Lab Guide
 
-When your session is linked to a published exercise, the **Lab guide** section renders formatted instructions alongside interactive controls:
+When your session or assigned **always-available** persistent pod is linked to a published exercise, the **Lab guide** section renders formatted instructions alongside interactive controls:
 
+- **Reservation vs. reservation-free pod context:** During an active reservation, LabsConnect loads your guide from your active reservation (`reservation_id`). On a reservation-free **always-available** persistent pod, the workspace loads the guide directly from your pod context (`pod_id`) without requiring a calendar booking and ignores expired or unstarted reservations on that pod.
 - **Inline task status & checks:** Embedded task blocks show each task's live status (`PENDING`, `PROVISIONAL_PRE_REBOOT`, `PASSED`, or `FAILED`) and a **Check** button right inside the reading flow.
 - **Send to console:** Executable command blocks include a **Send to console** (or **Send to console · &lt;device&gt;**) button when you have the **Serial / CLI Console** tab open:
   1. Select the target device in **Pod devices** and make sure **Serial / CLI Console** is active.
@@ -18,7 +19,12 @@ When your session is linked to a published exercise, the **Lab guide** section r
   4. Click **OK** to send the commands, or **Cancel** to leave the console unchanged.
 
 ::: warning Exam Mode & Private Credentials
-In **Proctored Exam Mode**, both inline **Check** and **Send to console** buttons are automatically hidden. If an exercise guide displays temporary lab credentials, keep them private within your session.
+In **Proctored Exam Mode**, Safe Exam Browser and testing-center network restrictions remain enforced (including when accessing guides by pod context), and both inline **Check** and **Send to console** buttons are automatically hidden. If an exercise guide displays temporary lab credentials, keep them private within your session.
+:::
+
+::: tip Troubleshooting Guide Access
+- If **Lab guide** prompts you to open a reserved session, your pod is not configured as an always-available persistent pod—schedule or launch an active reservation in **My Labs** (`/my-labs`).
+- If device IP addresses or temporary credentials display as `[unavailable]`, confirm your pod has finished starting and reload the workspace.
 :::
 
 ## Tracking Progress with Task Checklist

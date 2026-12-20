@@ -8,9 +8,9 @@ When you sign in as a student, the top navigation bar gives you direct access to
 
 | Navigation Item | Route | Purpose |
 |---|---|---|
-| **Dashboard** | `/` (or `/dashboard`) | View active lab sessions, upcoming reservations, quick-launch presets, recent grades, and calendar reminders. |
-| **My Labs** | `/my-labs` | Schedule reservations (`ST`, `TEAM`, `OD`, `ILT`), re-enter LMS labs, resume or delete saved labs, deploy capstone sandboxes, complete worksheets, and claim Open Badges 3.0 credentials. |
-| **Lab Workspace** | `/lab` | Work inside your active pod with the topology view, **Serial / CLI Console**, **Graphical Desktop (`/desktop/`)**, **DevOps IDE (`/ide/`)**, **Lab guide**, **Task checklist**, **AI Assistant**, captures, and help queue. |
+| **Dashboard** | `/` (or `/dashboard`) | View active lab sessions, upcoming reservations, assigned always-available pods, recent grades, and calendar reminders. |
+| **My Labs** | `/my-labs` | Launch assigned always-available pods, schedule reservations (`ST`, `TEAM`, `OD`, `ILT`), re-enter active sessions, resume or delete saved labs, deploy configured sandboxes, complete worksheets, and view skill mastery. |
+| **Lab Workspace** | `/lab` | Choose an active lab when opened directly, or work inside your pod with capability-gated tools (**Serial / CLI Console**, **Graphical Desktop**, **DevOps IDE**, **Scoreboard**, **Lab guide**, **Task checklist**, **AI Assistant**, **Topology**, **Network Tools**, captures, and help queue). |
 | **Display & language** | Header menu | Adjust language (`en-US` / `es-US`), color theme (**System default**, **Light**, **Dark**), **Text scale** (`100%`–`200%`), **High contrast mode**, and **Reduce motion**. |
 | **Security** | `/account/security` | Register and manage passkeys, hardware security keys, and TOTP authenticator apps. |
 | **Accessibility & Help** | Footer button | Open keyboard shortcuts (`Ctrl+Alt+Esc`) and WCAG 2.2 AA accessibility details from any page. |
@@ -23,14 +23,13 @@ If your instructor embeds or links labs inside Canvas, Moodle, or Blackboard, cl
 
 After signing in on `/login` (or returning from campus SSO), you land on **Dashboard** (`/` or `/dashboard`).
 
-![LabsConnect Student Dashboard showing Active sessions, Upcoming reservations, Quick launch, and Recent grades](/screenshots/student-dashboard.png)
+![LabsConnect Student Dashboard showing Active sessions, Upcoming reservations, Always-available pods, and Recent grades](/screenshots/student-dashboard.png)
 
-*The Student Dashboard (`/dashboard`) displaying an active lab session, quick-launch cards, upcoming reservations, and recent grades.*
+*The Student Dashboard (`/dashboard`) displaying active sessions, assigned always-available pods, upcoming reservations, and real grading submissions.*
 
 ### Top Action Buttons & Live Banners
 
-- **Security & passkeys:** Opens **Security & Authenticators** (`/account/security`) to manage your passkeys and authenticator apps.
-- **View calendar** / **Reserve a lab:** Opens **My Labs** (`/my-labs`) to browse open time slots and manage bookings.
+- **View calendar** / **Reserve a lab:** Opens **My Labs** (`/my-labs`) to browse open time slots and manage bookings. (Manage passkeys and authenticator apps anytime from your **Account menu → Account security and passkeys** or the **Security** top-bar button.)
 - **Launch Queue Status banner:** Appears automatically at the top of the dashboard when an on-demand launch is waiting for compute capacity (`WAITING_FOR_CAPACITY`), showing your live FIFO queue position and a **Leave queue** button.
 - **Upcoming reservation banner:** Shows the start time and pod ID of your next scheduled reservation, with a **Reservation details** shortcut to **My Labs**.
 
@@ -47,21 +46,17 @@ If you have no running sessions, click **Reserve a lab** inside the card to sche
 
 The **Upcoming reservations** table shows all `SCHEDULED` reservations (`Reservation`, `Pod`, `Mode`, `Starts`, and `Status`). Click **Open calendar** to switch to **My Labs** when you are ready to launch, modify, or cancel a booking.
 
-### Quick Launch
+### Always-Available Pods & Quick Launch
 
-When compute capacity is free, the **Quick launch** panel lets you start an immediate On-Demand (`OD`) practice session without booking a future slot on the calendar:
+If your instructor has assigned you reservation-free **always-available** persistent pods (or published On-Demand exercises), the **Always-available pods** panel lets you start a session immediately without booking a calendar slot:
 
-1. Find a practice preset in **Quick launch** (showing course and estimated duration).
-2. Click **Launch**.
-3. LabsConnect creates an immediate `OD` reservation and opens **Lab Workspace** (`/lab`).
-
-::: tip Persistent Always-Available Labs
-If your instructor assigned you a reservation-free **always-available** persistent pod, you do not need to book a time slot—open **Lab Workspace** (`/lab`) and click **Launch Pod**. See [Reserving, Queueing & Launching Labs](/student/reserving-and-launching-labs).
-:::
+1. Locate an assigned pod in **Always-available pods** (for example, `demo-linux-pod-01`) or select **My Labs** to browse enrolled exercises.
+2. Click **Open Lab** / **Launch**.
+3. LabsConnect calls the pod launch endpoint and takes you directly to your live **Lab Workspace** (`/lab`, or your signed `lab-<slug>` URL).
 
 ### Recent Grades & Reminders
 
-- **Recent grades:** Displays your latest lab scores. Finalized scores are calculated server-side and synced automatically to your LMS gradebook when your course uses LTI 1.3 Assignment and Grade Services.
+- **Recent grades:** Displays your latest graded lab submissions from `GET /api/v1/grading/submissions` (showing exercise, score percentage, and attempt status). Finalized scores are calculated server-side and synced automatically to your LMS gradebook when your course uses LTI 1.3 Assignment and Grade Services.
 - **Reminders & Calendar:** Toggle **Reservation email reminders** on or off, or generate a personal iCalendar (`.ics`) subscription link for your calendar app.
 
 ## What to Read Next

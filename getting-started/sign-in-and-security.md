@@ -4,12 +4,12 @@ LabsConnect supports local password sign-in, passwordless passkeys, browser-base
 
 ## Signing In with a Username and Password
 
-![LabsConnect Sign in to LabsConnect page showing Community slug, Username, Password, and Sign in with a Passkey button](/screenshots/login.png)
+![LabsConnect Sign in to LabsConnect page showing Institution dropdown, Username, Password, and Sign in with a Passkey button](/screenshots/login.png)
 
-*The LabsConnect sign-in page (`/login`) with the community slug entered and passkey option displayed below the local password form.*
+*The LabsConnect sign-in page (`/login`) with the institution selected and passkey option displayed below the local password form.*
 
 1. Open `/login` (**Sign in to LabsConnect**).
-2. Enter your **Community slug** (for example, `networking-dept`). If you visit your institution's dedicated LabsConnect hostname, your community is matched automatically, though you can still confirm or enter the slug explicitly.
+2. Select your **Institution** from the dropdown (for example, your department or college name). If you visit your institution's dedicated LabsConnect hostname, your institution is preselected automatically. If the directory is temporarily unavailable, the field falls back to a text input where you can enter your institution's identifier directly.
 3. Enter your **Username** and **Password**.
    - Use the **Show password** / **Hide password** eye button inside the password field if you want to verify what you typed.
    - Password managers and paste are fully supported in password and verification code fields.
@@ -23,7 +23,7 @@ Five consecutive failed password attempts within 15 minutes temporarily lock the
 
 If you have registered a FIDO2/WebAuthn passkey on your account:
 
-1. Open `/login` and ensure your **Community slug** is filled in.
+1. Open `/login` and confirm your **Institution** is selected.
 2. Under **Other sign-in options**, click **Sign in with a Passkey**.
 3. Follow your browser or operating system prompt (Touch ID, Face ID, Windows Hello, device PIN, or hardware security key) to sign in without typing a password.
 
@@ -31,7 +31,7 @@ If you have registered a FIDO2/WebAuthn passkey on your account:
 
 When your community administrator configures institutional SSO:
 
-1. Open `/login` and enter your **Community slug**. Available SSO providers appear automatically under **Other sign-in options**.
+1. Open `/login` and select your **Institution**. Available SSO providers appear automatically under **Other sign-in options** whenever you change institutions.
 2. Click **Continue with `<Provider Name>` (`OIDC`)** or **Continue with `<Provider Name>` (`SAML`)**.
 3. Authenticate on your institution's login portal.
 4. Your browser returns through `/auth/sso-callback` (**Campus Single Sign-On**) and redirects you to your dashboard or requested page.
@@ -58,7 +58,7 @@ If MFA is enabled on your account—or required by your role (`community_admin` 
 If you use a local LabsConnect account (non-SSO) and have an email address on file:
 
 1. On `/login`, click **Forgot password?** to open **Request password reset**.
-2. Confirm your **Community slug**, enter your **Username or email**, and click **Send reset link**.
+2. Confirm your **Institution**, enter your **Username or email**, and click **Send reset link**.
    - LabsConnect always shows the same confirmation message so account existence is never disclosed.
    - Single-use reset tokens expire after **30 minutes**.
 3. Open the reset link from your email—or click **Have reset token?** on `/login` to open **Complete password reset**—paste the **Reset token**, enter your **New password**, and click **Update password**.
@@ -73,7 +73,7 @@ Following NIST SP 800-63B-4 guidelines, LabsConnect enforces length and breached
 
 ## Managing Passkeys & Authenticators (`/account/security`)
 
-After signing in, open **Security** in the top header (or **Security & passkeys** from your Dashboard) to go to **Security & Authenticators** (`/account/security`).
+After signing in, open your **Profile menu** in the top-right header and choose **Account security and passkeys** to go to **Security & Authenticators** (`/account/security`).
 
 ![Security and Authenticators page showing authenticator label field, Register a Passkey button, and Add TOTP App button](/screenshots/account-security.png)
 

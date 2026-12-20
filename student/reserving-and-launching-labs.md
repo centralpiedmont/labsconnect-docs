@@ -1,6 +1,6 @@
 # Reserving, Queueing & Launching Labs
 
-Depending on how your course is set up, you will either schedule and launch a **reservation** from **My Labs** (`/my-labs`) or start a reservation-free **always-available persistent pod** directly from **Lab Workspace** (`/lab`).
+Depending on how your course is set up, you will either schedule and launch a **reservation** from **My Labs** (`/my-labs`), launch an assigned **always-available persistent pod** directly from **Dashboard**, **My Labs**, or the `/lab` **Lab Chooser**, or connect through an LMS assignment link.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ On **My Labs** (`/my-labs`), the **Schedule a lab** calendar lets you select one
 |---|---|---|
 | **`ST`** | `ST (Self-Timed)` | Individual self-paced lab work scheduled on a future or immediate time slot. |
 | **`TEAM`** | `TEAM (Group)` | Shared lab session for members of your assigned Lab Team on a shared team pod. |
-| **`OD`** | `OD (On-Demand)` | Immediate lab session (also used by **Quick launch** on **Dashboard** and on-demand LMS assignment links). |
+| **`OD`** | `OD (On-Demand)` | Immediate lab session launched when compute capacity is available (including on-demand LMS assignment links). |
 | **`ILT`** | `ILT (Instructor-Led)` | Instructor-led class blocks coordinated during live sessions. |
 
 ### Class Scheduling Rules
@@ -34,21 +34,21 @@ If your instructor has granted you extended time (`1.00`–`3.00`x) or extra att
 
 ## Scheduling and Launching a Lab from My Labs (`/my-labs`)
 
-![LabsConnect My Labs page showing LTI re-entry card, weekly Schedule a lab calendar grid, and Active/Scheduled reservations](/screenshots/student-my-labs.png)
+![LabsConnect My Labs page showing active sessions, weekly Schedule a lab calendar grid, and Active/Scheduled reservations](/screenshots/student-my-labs.png)
 
-*The **My Labs** page (`/my-labs`) showing the weekly slot picker, lab and reservation mode selectors, and active reservation launch controls.*
+*The **My Labs** page (`/my-labs`) showing your assigned pods, weekly rolling slot picker populated with your enrolled exercises, and active reservation launch controls.*
 
 ### Book a Time Slot
 
 1. Open **My Labs** (`/my-labs`) from the top navigation bar.
-2. In the **Schedule a lab** card, select your **Lab** and **Mode** (`ST`, `TEAM`, `OD`, or `ILT`).
-3. Click any **Open** time slot on the weekly calendar grid—or click **Reserve a lab** at the top right to book the currently selected slot.
+2. In the **Schedule a lab** card, select an enrolled **Exercise / Lab** from your active courses and choose a **Mode** (`ST`, `TEAM`, `OD`, or `ILT`).
+3. Click any **Open** time slot across the upcoming 7-day rolling schedule grid—or click **Reserve a lab** at the top right to book the currently selected slot.
 4. A confirmation banner appears showing your new reservation ID, mode, and duration, and the booking appears in the reservation list below the calendar.
 
 ### Launch or Re-Enter a Reservation
 
-1. To start a `SCHEDULED` reservation when its window opens (or return to an `ACTIVE` / `INITIALIZING` session), click **Launch #&lt;id&gt;** in **My Labs** or **Resume lab** on **Dashboard** (`/`).
-2. If you launched your lab from Canvas, Moodle, or Blackboard, you can also click **Re-enter lab** in the **Launched from your course (LTI 1.3)** card on **My Labs**, or click the same LMS assignment link again to reconnect to the same active session.
+1. To start a `SCHEDULED` reservation when its window opens, click **Launch #&lt;id&gt;** in **My Labs**.
+2. Whenever you have an `ACTIVE` or `INITIALIZING` reservation (whether booked here or launched from Canvas, Moodle, or Blackboard), click **Resume lab** / **Re-enter lab** on **Dashboard** (`/`), **My Labs**, or the `/lab` **Lab Chooser**—finished (`COMPLETED`, `CANCELLED`, or `FAILED`) reservations never show a stale re-entry link.
 3. LabsConnect opens **Lab Workspace** (`/lab`) with your authenticated session.
 
 ::: tip Automatic Startup Retries
@@ -69,8 +69,8 @@ For courses configured with individual persistent practice or project pods (`alw
 
 ### How to Launch an Always-Available Pod
 
-1. Open **Lab Workspace** (`/lab`) for your assigned persistent pod (for example, via a link from your course or **Open Lab** on a persistent pod card).
-2. In the **Topology** toolbar, click **Launch Pod**.
+1. Find your assigned persistent pod (for example, `demo-linux-pod-01`) on **Dashboard** (`/`), **My Labs** (`/my-labs`), or the **Lab Chooser** at `/lab`.
+2. Click **Open Lab** (or, inside a multi-device **Lab Workspace**, click **Launch Pod** in the workspace header or **Topology** drawer).
 3. What happens next depends on your pod's current state:
    - **First launch:** LabsConnect checks compute admission capacity, assigns your persistent workspace session without creating a reservation or counting against your class reservation limits (`max concurrent` or `cooldown`), and provisions your devices.
    - **Subsequent launches (auto-wake on reconnect):** If your pod was hibernated or gracefully shut down after sitting idle, clicking **Launch Pod** or reconnecting automatically wakes your pod and restores your workspace with all saved disk contents intact.

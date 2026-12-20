@@ -185,7 +185,7 @@ If your course assigns an individual always-available persistent pod, **Lab Work
 No. Similarity percentages and console input burst counters are **strictly advisory** (`Advisory Only — No Automatic Grade Penalty`). They never reduce student scores or block LMS grade delivery, and raw pasted console text or credentials are never stored.
 
 ### Where can I switch LabsConnect to Spanish (`es-US`) or High Contrast mode?
-Click **Display & language** in the top navigation bar on any page to change **Language / Locale**, **Color theme**, **Text scale** (`100%`–`200%`), **High contrast mode**, and **Reduce motion**.
+After signing in, open your **Profile menu** in the top-right header and select **Display & language** to change **Language / Locale**, **Color theme**, **Text scale** (`100%`–`200%`), **High contrast mode**, and **Reduce motion**. On the sign-in page (`/login`), use **Display & language** directly in the top bar.
 
 ## Related Pages
 
