@@ -8,21 +8,21 @@
 
 ## Workspace Layout at a Glance
 
-![LabsConnect Lab Workspace showing header controls, Grading Phase strip, Task Checklist, Topology canvas, Clipboard Policy, and Console tabs](/screenshots/student-lab-workspace.png)
+![LabsConnect console-first Lab Workspace showing the compact header, session timer strip, left lab guide and task checklist rail, pod device pills, segmented tool tabs, live console, and compact desktop policy bar](/screenshots/student-lab-workspace.png)
 
-*The **Lab Workspace** layout (`/lab`) showing the session header, grading phase progress, interactive topology canvas, clipboard/file-transfer policy badges, and console/desktop/IDE tabs (captured from the live demo environment as the reservation timer reached `0 s remaining` and console transport reconnected).*
+*The console-first **Lab Workspace** layout (`/lab`) pairing the left lab guide and task checklist rail with the primary right-stage device pills, segmented tool tabs, and live console (with an active `23 h 59 min remaining` timer; the live console transcript, desktop policy, and audio strip sit directly below the fold).*
 
-1. **Workspace Header:** Displays the course and pod identifier, remaining session time, the **Workspace controls** keyboard focus landmark, **AI Assistant** toggle (when enabled and not in an exam), **Raise hand** button, and **Submit for grading** button.
-2. **Session Lifecycle Banner:** Below the header, displays live countdown status, expiry warnings (**Extend session**), idle warnings (**Keep session active**), **Resume Suspended Lab** (when suspended), and **Save Lab at End** / **End Session** buttons.
-3. **Left Pane:** Houses the **Lab guide**, **Grading phase** stepper, **Task checklist**, inline **Interactive Worksheets & CTF Flags**, and (when opened) the **Lab AI Assistant** drawer.
-4. **Right Pane:** Houses the **Topology** diagram and **Pod devices** selector, desktop policy and audio disclosures, tabbed **Workspace tools** (**Serial / CLI Console**, **Graphical Desktop (`/desktop/`)**, **DevOps IDE (`/ide/`)**, and **Scoreboard**), **Link Unplug & Netem Impairment**, **Link Packet Capture (`.pcap`)**, and **My Session Screenshots**.
-5. **Bottom Collaboration Section:** Houses **Raise Hand Help Queue** and **Team Collaboration** (**Active Teammate Focus** and **Shared Pod Scratchpad**).
+1. **Compact Workspace Header:** Displays the course/pod badge and lab title, remaining session time, the **Workspace controls** keyboard focus landmark, **AI Assistant** toggle (when enabled and not in an exam), **Raise hand** button, and **Submit for grading** button.
+2. **Session Lifecycle Strip:** A sleek bar directly beneath the header showing live countdown status, **Save Lab at End** / **End Session** buttons, and high-contrast alert banners when expiry warnings (**Extend session**), idle warnings (**Keep session active**), or **Resume Suspended Lab** apply.
+3. **Left Rail (Guide & Progress):** Houses the **Lab guide**, compact **Task checklist**, quiet **Grading phase** stepper (lighting up when grading runs), optional **Lab AI Assistant** drawer, and inline **Interactive Worksheets & CTF Flags**.
+4. **Right Primary Stage (Console-First):** Opens directly with a single unified toolbar containing the **Pod devices** selector on the left and segmented **Workspace tools** tabs (**Serial / CLI Console**, **Graphical Desktop (`/desktop/`)**, **DevOps IDE (`/ide/`)**, and **Scoreboard**) on the right, followed immediately by the live terminal or desktop pane above the fold and a compact **Desktop Clipboard & File Transfer Policy** and **Audio** disclosure strip right underneath.
+5. **Below-the-Fold Tools & Collaboration:** Groups **Topology** (with **Launch Pod**, **Capture Link**, and **Open Desktop**), **Link Unplug & Netem Impairment** + **Link Packet Capture (`.pcap`)**, **My Session Screenshots**, and **Team Collaboration / Raise Hand Help Queue** in two balanced rows below the primary stage.
 
 ## Navigating the Topology & Pod Devices
 
-At the top of the right pane, the **Topology** card shows the logical devices and network links in your pod.
+Switch active devices at any time from the **Pod devices** button group at the top of the right stage—or click any device node in the **Topology** diagram in the section below the primary stage:
 
-1. Click any device node in the diagram—or tab to the **Pod devices** button group below the diagram and press **`Enter`** or **`Space`**—to select a device (for example, `R1 · L3_ROUTER`, `SW1 · L2_SWITCH`, or `PC1 · WINDOWS_HOST`).
+1. Click any device node in the diagram—or tab to the **Pod devices** button group at the top of the right stage and press **`Enter`** or **`Space`**—to select a device (for example, `R1 · L3_ROUTER`, `SW1 · L2_SWITCH`, or `PC1 · WINDOWS_HOST`).
 2. When a lab designates a primary jump host or workstation, LabsConnect connects your initial console to that workstation automatically as soon as the workspace opens.
 3. Switching devices updates the active console target and notifies teammates in `TEAM` pods of which device you are focusing on.
 
@@ -36,20 +36,20 @@ Select the **Serial / CLI Console** tab under **Workspace tools** to interact wi
 
 ### Console Toolbar Controls
 
-Every control in the console header is keyboard-operable and meets `44px × 44px` minimum target sizing:
+Every control in the console top bar and utility footer is keyboard-operable and meets `44px × 44px` minimum target sizing:
 
-| Control | What It Does |
-|---|---|
-| **Connection badge** | Displays `READY`, `CONNECTING`, `CONNECTED`, or `RECONNECTING`. |
-| **Copy** | Copies your current terminal text selection (or the latest output line if nothing is selected). Also works with **`Ctrl+Shift+C`**. |
-| **Paste** | Pastes text from your browser clipboard into the active console. Also works with **`Ctrl+Shift+V`**. Disabled in read-only shadow views. |
-| **Caption (optional)** + **Capture** | Captures a PNG screenshot of the console pane and saves it to **My Session Screenshots**. |
-| **Screen reader mode** | Enables structured screen-reader terminal output for assistive technologies. |
-| **High contrast** / **High contrast: On** | Toggles pure black/white terminal and interface contrast (`#000000` / `#FFFFFF` with `#FFD84D` focus outlines). |
-| **Decrease text size** / **Console font scale** / **Increase text size** | Scales terminal and transcript text independently between `100%`, `125%`, `150%`, `175%`, and `200%`. |
-| **Touch Keys** | Shows or hides the on-screen **Touch Key Bar** below the terminal. |
-| **Pop out** | Opens the console in a dedicated same-origin window (`?popout=1`) without the side guide or **AI Assistant** drawer, so you can place it side-by-side with your main workspace. |
-| **Full screen** / **Exit full screen** | Expands the console to fill your entire display and automatically resizes terminal rows and columns. |
+| Control | Location | What It Does |
+|---|---|---|
+| **Connection badge** | Top bar | Displays `READY`, `CONNECTING`, `CONNECTED`, or `RECONNECTING`. |
+| **Copy** | Top bar | Copies your current terminal text selection (or the latest output line if nothing is selected). Also works with **`Ctrl+Shift+C`**. |
+| **Paste** | Top bar | Pastes text from your browser clipboard into the active console. Also works with **`Ctrl+Shift+V`**. Disabled in read-only shadow views. |
+| **Pop out** | Top bar | Opens the console in a dedicated same-origin window (`?popout=1`) without the side guide or **AI Assistant** drawer, so you can place it side-by-side with your main workspace. |
+| **Full screen** / **Exit full screen** | Top bar | Expands the console to fill your entire display and automatically resizes terminal rows and columns. |
+| **Decrease text size** / **Console font scale** / **Increase text size** | Utility footer | Scales terminal and transcript text independently between `100%`, `125%`, `150%`, `175%`, and `200%`. |
+| **High contrast** / **High contrast: On** | Utility footer | Toggles pure black/white terminal and interface contrast (`#000000` / `#FFFFFF` with `#FFD84D` focus outlines). |
+| **Screen reader mode** | Utility footer | Enables structured screen-reader terminal output and expands the live CLI transcript pane below the terminal. |
+| **Touch Keys** | Utility footer | Shows or hides the on-screen **Touch Key Bar** below the terminal. |
+| **Caption (optional)** + **Capture** | Utility footer | Captures a PNG screenshot of the console pane and saves it to **My Session Screenshots**. |
 
 ### Automatic Reconnect & 64 KiB Output Replay
 
