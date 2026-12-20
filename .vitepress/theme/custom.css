@@ -1,0 +1,121 @@
+/* LabsConnect Documentation Theme Tokens & WCAG 2.2 AA Focus Styles */
+
+:root {
+  --lc-gold: #b4a269;
+  --lc-gold-dark: #8c7a42;
+  --lc-blue-light: #005d83;
+  --lc-blue-light-hover: #004a6a;
+  --lc-blue-dark: #5ec8f2;
+  --lc-blue-dark-hover: #8bd9f8;
+
+  /* VitePress brand & link accents (Light Mode) */
+  --vp-c-brand-1: var(--lc-blue-light);
+  --vp-c-brand-2: var(--lc-blue-light-hover);
+  --vp-c-brand-3: var(--lc-blue-light);
+  --vp-c-brand-soft: rgba(0, 93, 131, 0.12);
+
+  /* Home hero & accent badges */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #005d83 0%, #8c7a42 100%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle,
+    rgba(180, 162, 105, 0.28) 0%,
+    rgba(0, 93, 131, 0.14) 55%,
+    transparent 75%
+  );
+  --vp-home-hero-image-filter: blur(36px);
+
+  --vp-button-brand-bg: var(--lc-blue-light);
+  --vp-button-brand-hover-bg: var(--lc-blue-light-hover);
+  --vp-button-brand-text: #ffffff;
+  --vp-button-alt-border: var(--lc-gold);
+  --vp-button-alt-hover-border: var(--lc-gold-dark);
+
+  --lc-focus-ring: var(--lc-blue-light);
+}
+
+.dark {
+  --vp-c-brand-1: var(--lc-blue-dark);
+  --vp-c-brand-2: var(--lc-blue-dark-hover);
+  --vp-c-brand-3: var(--lc-blue-dark);
+  --vp-c-brand-soft: rgba(94, 200, 242, 0.14);
+
+  --vp-home-hero-name-background: linear-gradient(135deg, #5ec8f2 0%, #b4a269 100%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle,
+    rgba(94, 200, 242, 0.22) 0%,
+    rgba(180, 162, 105, 0.16) 55%,
+    transparent 75%
+  );
+
+  --vp-button-brand-bg: #5ec8f2;
+  --vp-button-brand-hover-bg: #8bd9f8;
+  --vp-button-brand-text: #0c0d10;
+  --vp-button-brand-hover-text: #0c0d10;
+  --vp-button-alt-border: #b4a269;
+
+  --lc-focus-ring: var(--lc-blue-dark);
+}
+
+/* High-visibility keyboard focus outlines across all interactive controls */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--lc-focus-ring) !important;
+  outline-offset: 2px !important;
+  border-radius: 3px;
+}
+
+/* Gold accent rule on featured cards & tip callouts */
+.VPFeature {
+  border-top: 3px solid var(--lc-gold);
+}
+
+.vp-doc .custom-block.tip {
+  border-color: var(--lc-gold);
+}
+
+/* Framed UI screenshots & captions */
+.vp-doc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1rem 0 0.4rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+.dark .vp-doc img {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.vp-doc img + em,
+.vp-doc p:has(> img) + p > em {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--vp-c-text-2);
+  margin-bottom: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+}

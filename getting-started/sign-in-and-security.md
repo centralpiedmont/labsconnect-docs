@@ -1,0 +1,102 @@
+# Signing In, SSO, Passkeys & Account Security
+
+LabsConnect supports local password sign-in, passwordless passkeys, browser-based institutional Single Sign-On (OIDC and SAML 2.0), API-based LDAPS directory sign-in, and TOTP multi-factor authentication (MFA). You can manage your passkeys and authenticator apps at any time on **Security & Authenticators** (`/account/security`).
+
+## Signing In with a Username and Password
+
+![LabsConnect Sign in to LabsConnect page showing Community slug, Username, Password, and Sign in with a Passkey button](/screenshots/login.png)
+
+*The LabsConnect sign-in page (`/login`) with the community slug entered and passkey option displayed below the local password form.*
+
+1. Open `/login` (**Sign in to LabsConnect**).
+2. Enter your **Community slug** (for example, `networking-dept`). If you visit your institution's dedicated LabsConnect hostname, your community is matched automatically, though you can still confirm or enter the slug explicitly.
+3. Enter your **Username** and **Password**.
+   - Use the **Show password** / **Hide password** eye button inside the password field if you want to verify what you typed.
+   - Password managers and paste are fully supported in password and verification code fields.
+4. Click **Sign in**.
+
+::: warning Account Lockout Protection
+Five consecutive failed password attempts within 15 minutes temporarily lock the account for **30 minutes** and revoke active refresh sessions. Wait until the lockout window expires or contact your community administrator if you are locked out.
+:::
+
+## Signing In with a Passkey
+
+If you have registered a FIDO2/WebAuthn passkey on your account:
+
+1. Open `/login` and ensure your **Community slug** is filled in.
+2. Under **Other sign-in options**, click **Sign in with a Passkey**.
+3. Follow your browser or operating system prompt (Touch ID, Face ID, Windows Hello, device PIN, or hardware security key) to sign in without typing a password.
+
+## Signing In with Campus Single Sign-On (OIDC or SAML 2.0)
+
+When your community administrator configures institutional SSO:
+
+1. Open `/login` and enter your **Community slug**. Available SSO providers appear automatically under **Other sign-in options**.
+2. Click **Continue with `<Provider Name>` (`OIDC`)** or **Continue with `<Provider Name>` (`SAML`)**.
+3. Authenticate on your institution's login portal.
+4. Your browser returns through `/auth/sso-callback` (**Campus Single Sign-On**) and redirects you to your dashboard or requested page.
+
+::: info LDAPS / Active Directory Sign-In (API Only in v2.1.0)
+The browser `/login` form authenticates **local LabsConnect passwords only** (`POST /api/v1/auth/login`). Entering directory-only LDAP/Active Directory credentials in `/login` fails and can trigger account lockout on an existing local account. LDAPS / StartTLS authentication is exposed via `POST /api/v1/auth/ldap/{community_slug}/login` for custom portals or programmatic clients and has no frontend `/login` caller in `v2.1.0`; for browser campus SSO, use **OIDC**, **SAML 2.0**, or an LMS LTI launch.
+:::
+
+::: info Platform Administrator Restriction
+For security isolation, `system_admin` accounts cannot sign in through federated SSO or LTI launches. System administrators always sign in with local credentials and mandatory TOTP MFA.
+:::
+
+## Completing TOTP Multi-Factor Authentication (MFA)
+
+If MFA is enabled on your account—or required by your role (`community_admin` and `system_admin` accounts require MFA)—entering your password or completing SSO advances to the **TOTP Multi-Factor Authentication** step:
+
+1. If your account already has an authenticator enrolled, open your authenticator app, enter the **6-digit verification code**, and click **Verify TOTP**.
+2. If first-time enrollment is required, the **Enroll Authenticator** panel displays a **Secret key** and provisioning `URI`:
+   - Add the secret key or URI to your authenticator app (such as Google Authenticator, Microsoft Authenticator, Authy, or a password manager TOTP vault).
+   - Enter the generated **6-digit verification code** and click **Verify TOTP** to activate MFA and finish signing in.
+
+## Resetting a Forgotten Password
+
+If you use a local LabsConnect account (non-SSO) and have an email address on file:
+
+1. On `/login`, click **Forgot password?** to open **Request password reset**.
+2. Confirm your **Community slug**, enter your **Username or email**, and click **Send reset link**.
+   - LabsConnect always shows the same confirmation message so account existence is never disclosed.
+   - Single-use reset tokens expire after **30 minutes**.
+3. Open the reset link from your email—or click **Have reset token?** on `/login` to open **Complete password reset**—paste the **Reset token**, enter your **New password**, and click **Update password**.
+
+### Password Length Policy
+
+Following NIST SP 800-63B-4 guidelines, LabsConnect enforces length and breached-password checks without arbitrary symbol/uppercase composition rules:
+
+- **Standard accounts (without MFA):** Minimum **15 characters** (up to 128 characters).
+- **Accounts with MFA enabled:** Minimum **8 characters** (up to 128 characters).
+- Passwords found in the breached-password corpus are rejected.
+
+## Managing Passkeys & Authenticators (`/account/security`)
+
+After signing in, open **Security** in the top header (or **Security & passkeys** from your Dashboard) to go to **Security & Authenticators** (`/account/security`).
+
+![Security and Authenticators page showing authenticator label field, Register a Passkey button, and Add TOTP App button](/screenshots/account-security.png)
+
+*The **Security & Authenticators** page (`/account/security`) for registering FIDO2/WebAuthn passkeys and TOTP authenticator apps.*
+
+### Registering a Passkey
+
+1. In **Passkeys & Multi-Factor Authenticators**, optionally enter a descriptive **Authenticator label** (for example, `Work Laptop Passkey` or `YubiKey 5C`).
+2. Click **Register a Passkey**.
+3. Complete your browser or device prompt to save the discoverable passkey.
+
+### Adding a TOTP Authenticator App
+
+1. Optionally enter an **Authenticator label** (for example, `Phone TOTP`).
+2. Click **Add TOTP App**.
+3. In the **Complete TOTP Setup** panel, copy the **Secret key** (or `otpauth://` URI) into your authenticator app.
+4. Enter the current **Verification code** from your app and click **Verify TOTP**.
+
+### Renaming or Removing an Authenticator
+
+- Click **Rename** beside any enrolled passkey, security key, or TOTP entry, update its label, and click **Save**.
+- Click **Remove** and confirm in the dialog to revoke an authenticator you no longer use.
+
+::: tip Keep a Backup Authenticator
+Before removing an old phone or security key, enroll a replacement passkey or TOTP app so you do not lose access to MFA-protected workflows.
+:::
