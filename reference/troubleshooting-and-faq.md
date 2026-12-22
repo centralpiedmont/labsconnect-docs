@@ -1,6 +1,6 @@
 # Troubleshooting & FAQs
 
-Use this guide to diagnose common issues by area. Whenever an error banner appears in LabsConnect, note the **`request_id`** displayed in the banner—your instructor or administrator can use it to trace the exact event in logs.
+Use this guide to diagnose common issues by area. Whenever an error banner appears in LabsConnect, note the **`Reference:`** line (error code and request ID) displayed at the bottom of the banner—select **Copy** and share it with your instructor or administrator so they can trace the exact event in logs.
 
 ---
 
@@ -18,7 +18,7 @@ Use this guide to diagnose common issues by area. Whenever an error banner appea
 - **Resolution:** Enter at least **15 characters** (or at least **8 characters** if MFA is enabled on your account), up to 128 characters, and avoid commonly breached passwords.
 
 ### Campus SSO button is missing on `/login`
-- **Cause:** Browser SSO buttons populate dynamically for enabled **OIDC** and **SAML 2.0** providers after you enter your **Community slug** (or visit your community's dedicated hostname). Community **LDAPS / StartTLS** providers are API-only (`POST /api/v1/auth/ldap/{community_slug}/login`) in `v2.1.0` and do not display a `/login` button or bridge.
+- **Cause:** Browser SSO buttons populate dynamically for enabled **OIDC** and **SAML 2.0** providers after you enter your **Community slug** (or visit your community's dedicated hostname). Community **LDAPS / StartTLS** providers are API-only (`POST /api/v1/auth/ldap/{community_slug}/login`) in `v2.3.0` and do not display a `/login` button or bridge.
 - **Resolution:** Type your **Community slug** and wait for **Other sign-in options** to populate. Do **not** enter LDAP-only credentials into the standard `/login` form—it validates local LabsConnect passwords only, and repeated failed attempts can lock an existing account. If no OIDC/SAML button appears, launch from your LMS or ask your community administrator which sign-in method to use.
 
 ### Campus SSO returns "Unable to complete single sign-on" (`/auth/sso-callback`)
@@ -39,7 +39,7 @@ Use this guide to diagnose common issues by area. Whenever an error banner appea
 
 ### My launch says `WAITING_FOR_CAPACITY` with a queue position
 - **Cause:** All compute slots or vendor device licenses for that topology are currently in use.
-- **Resolution:** Keep the page open or check back shortly—your request advances automatically in **FIFO** order and launches as soon as capacity opens. If you no longer need the lab, click **Leave queue** to cancel cleanly. If the wait exceeds the class maximum wait window, the request expires with `CAPACITY_QUEUE_TIMEOUT` and you can retry later.
+- **Resolution:** Keep the page open or check back shortly—your request advances automatically in **FIFO** order and launches as soon as capacity opens. If you no longer need the lab, click **Leave the line** to cancel cleanly. If the wait exceeds the class maximum wait window, the request expires with `CAPACITY_QUEUE_TIMEOUT` and you can retry later.
 
 ### Lab session suspended while I stepped away ("Idle warning" / "Lab suspended due to inactivity")
 - **Cause:** No console, desktop, or IDE input was detected within the class inactivity threshold (Proctored Exams and active grading runs are exempt from idle suspend).
@@ -47,15 +47,15 @@ Use this guide to diagnose common issues by area. Whenever an error banner appea
   - Before suspension completes, type in a console or click **Keep session active** in the timer banner.
   - After suspension, your reservation and VM disk/memory state remain preserved: click **Resume Suspended Lab** to restore console and desktop access (typically within 60 seconds).
 
-### Always-available pod takes longer to wake or missing **Launch Pod** (`POD_NOT_ALWAYS_AVAILABLE`)
+### Always-available pod takes longer to wake or missing **Open lab** (`POD_NOT_ALWAYS_AVAILABLE`)
 - **Cause:** Deep-idle reclamation saves memory state and shuts down unused pods after extended inactivity, or the pod is not configured as an individual `PERSISTENT_RETAIN` always-available pod with a future retention date.
 - **Resolution:**
-  - Click **Launch Pod** in **Lab Workspace** (`/lab`) to wake a reclaimed persistent pod; your disk state is intact.
-  - If **Launch Pod** fails with `POD_NOT_ALWAYS_AVAILABLE`, verify with your instructor whether the course uses scheduled reservations (`ST` / `OD`) in **My Labs** (`/my-labs`) instead.
+  - Click **Open lab** in **Lab Workspace** (`/lab`) to wake a reclaimed persistent pod; your disk state is intact.
+  - If **Open lab** fails with `POD_NOT_ALWAYS_AVAILABLE`, verify with your instructor whether the course uses scheduled reservations (`ST` / `OD`) in **My Labs** (`/my-labs`) instead.
 
 ### Unable to extend a running session ("Extension unavailable")
 - **Cause:** Another reservation is already booked immediately after yours on that pod, or you have reached the class maximum session duration.
-- **Resolution:** Click **Save Lab at End** in the session timer banner (if enabled for your class) to preserve your pod disks before the session ends, then resume later from **My Labs** (`/my-labs` -> **Saved labs**).
+- **Resolution:** Click **Save and end session** in the session timer banner (if enabled for your class) to preserve your pod disks before the session ends, then resume later from **My Labs** (`/my-labs` -> **Saved labs**).
 
 ### Cannot schedule a reservation (cooldown or concurrency limit)
 - **Cause:** Your class scheduling policy limits concurrent reservations per student or enforces cooldown hours between reservations.
@@ -67,7 +67,7 @@ Use this guide to diagnose common issues by area. Whenever an error banner appea
 
 ### Keyboard `Tab` or `Escape` stays trapped inside the terminal or `/desktop/`
 - **Cause:** Interactive terminals (`xterm.js`) and Apache Guacamole `/desktop/` iframes capture keys for the remote device or guest OS.
-- **Resolution:** Press **`Ctrl+Alt+Esc`** to return keyboard focus immediately to the **Workspace controls** target in the Lab Workspace header.
+- **Resolution:** Press **`Ctrl+Alt+Esc`** to return keyboard focus immediately to the **Lab controls** target in the Lab Workspace header.
 
 ### Cannot send `Ctrl+Alt+Del` or function keys (`F1`–`F12`) to a VM
 - **Cause:** Your local operating system or browser intercepts `Ctrl+Alt+Del` or function keys before they reach the remote session.
@@ -176,10 +176,10 @@ No. Your pod continues running on the server until your reservation ends (or ent
 
 ### What is the difference between **Saved configurations** and **Saved labs** in **My Labs**?
 - **Saved configurations** capture device startup/running config snapshots that you can click **Load** on to pre-populate your next session for the same exercise.
-- **Saved labs** (created via **Save Lab at End** inside `/lab`) preserve your entire pod disk state across sessions so you can click **Resume** before the retention expiration date.
+- **Saved labs** (created via **Save and end session** inside `/lab`) preserve your entire pod disk state across sessions so you can click **Resume** before the retention expiration date.
 
 ### How do I know if a lab uses a reservation or an always-available persistent pod?
-If your course assigns an individual always-available persistent pod, **Lab Workspace** (`/lab`) displays the **Launch Pod** button so you can start or wake it without booking a reservation slot. Otherwise, schedule or quick-launch a reservation from **Dashboard** (`/`) or **My Labs** (`/my-labs`).
+If your course assigns an individual always-available persistent pod, **Lab Workspace** (`/lab`) displays the **Open lab** button so you can start or wake it without booking a reservation slot. Otherwise, schedule or quick-launch a reservation from **Dashboard** (`/`) or **My Labs** (`/my-labs`).
 
 ### Are similarity alerts in the **Integrity review queue** automatically penalized?
 No. Similarity percentages and console input burst counters are **strictly advisory** (`Advisory Only — No Automatic Grade Penalty`). They never reduce student scores or block LMS grade delivery, and raw pasted console text or credentials are never stored.

@@ -1,6 +1,6 @@
 # Instructor & TA Guide Overview
 
-This guide covers everything faculty, lab authors, and Teaching Assistants (TAs) need to build hands-on courses, configure policies and accommodations, author topologies and automated rubrics, import Packet Tracer activities, run proctored exams, and coach students in real time on LabsConnect `v2.1.0`.
+This guide covers everything faculty, lab authors, and Teaching Assistants (TAs) need to build hands-on courses, configure policies and accommodations, author topologies and automated rubrics, import Packet Tracer activities, run proctored exams, and coach students in real time on LabsConnect `v2.3.0`.
 
 ## Web UI vs. API & MCP Workflows
 

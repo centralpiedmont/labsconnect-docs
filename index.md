@@ -4,7 +4,7 @@ layout: home
 hero:
   name: LabsConnect Documentation
   text: Hands-On Virtual & Physical Labs
-  tagline: Task-oriented guides for Students, Instructors, Teaching Assistants, and Administrators on LabsConnect v2.1.0.
+  tagline: Task-oriented guides for Students, Instructors, Teaching Assistants, and Administrators on LabsConnect v2.3.0.
   image:
     src: /logo.svg
     alt: LabsConnect logo
@@ -40,7 +40,7 @@ features:
     link: /admin/
     linkText: Explore Administrator Guide
   - title: Reference & Troubleshooting
-    details: Compare role permissions, look up keyboard shortcuts, resolve common sign-in, lab, or grading issues, review v2.1.0 updates, and browse the glossary.
+    details: Compare role permissions, look up keyboard shortcuts, resolve common sign-in, lab, or grading issues, review v2.3.0 updates, and browse the glossary.
     link: /reference/
     linkText: Browse Reference
 ---

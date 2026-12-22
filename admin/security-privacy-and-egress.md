@@ -61,8 +61,11 @@ External AI endpoints used for open-ended reflection evaluation, the **In-Lab AI
 To fulfill a student FERPA erasure request without breaking the SHA-256 audit log chain:
 
 - Available to `community_admin` (own community) and `system_admin` (non-`system_admin` targets; self-anonymization is blocked).
-- Replaces `username` with an anonymized identifier (`anon_<actor_uuid_prefix>`), sets `display_name` to `Anonymized User`, clears email, password hash, LDAP DN, and last login IP, deactivates the account, stamps `anonymized_at`, and deletes linked federated identities, MFA credentials, refresh tokens, password reset tokens, and API keys.
+- Replaces `username` with an anonymized identifier (`anon_<actor_uuid_prefix>`), sets `display_name` to `Anonymized User`, clears email, password hash, LDAP DN, and last login IP, deactivates the account, stamps `anonymized_at`, and deletes linked federated identities, MFA credentials, refresh tokens, password reset tokens, API keys, calendar feed links, and scoreboard handles. LMS user identifiers stored with grades and the SCIM `externalId` are cleared, and learner LTI 1.1 result identifiers are kept out of audit logs and grade-delivery response summaries (`sourcedid_present` only); the grades stay.
+- Does **not** delete files automatically. The response (and `ACCOUNT_ANONYMIZED` audit record) lists both **`nas_home_keys`** (persistent student home directories) and **`session_home_keys`** (IDE workspace volumes to remove on the container host). Call `DELETE /api/v1/nas-homes/{home_key}` for each key in `nas_home_keys` to remove persistent student home directories. A `system_admin` must add `?community_id=<student's community>`, otherwise the call looks in the wrong community and deletes nothing. A key whose home was never used answers with `"existed": false`.
+- **Scheduled Retention Purge:** A daily background job (`03:00 UTC`) automatically anonymizes inactive, non-`system_admin` accounts whose inactivity age meets or exceeds the community's configured `retention_days` (skipping accounts with active or scheduled reservations), recording an `ACCOUNT_ANONYMIZED` event per account (with `nas_home_keys` and `session_home_keys`) and a community summary audit event. Operators can also preview eligible accounts in dry-run mode before running a purge.
 - Preserves `actor_uuid` and existing audit log entries untouched, appending an `ACCOUNT_ANONYMIZED` audit record.
+- Cannot be undone. An anonymized account cannot be edited or reactivated (`404 USER_NOT_FOUND`). If the student returns, create a new account.
 
 ### FERPA Submission Anonymizer
 
@@ -74,7 +77,7 @@ When persistent student home directories (`NAS_HOMES_ROOT`) are enabled, LabsCon
 
 - **Deterministic Home Key:** Each user identity maps to a SHA-256 `home_key` directory under `<community_slug>/<home_key>/` with traversal and symlink-escape protection.
 - **Provision Policy & Mount (`POST /api/v1/nas-homes/policy`):** Enforces Proxmox hypervisor firewall rules (`ipfilter=1`, `macfilter=1`) on the storage NIC pinned to the guest's assigned IP and MAC, and issues short-lived (`60`–`86400`s) per-session SFTP (`ChrootDirectory`) or encrypted SMB3 (`seal`) credentials delivered into guest `tmpfs` via QEMU Guest Agent.
-- **FERPA NAS Erasure (`DELETE /api/v1/nas-homes/{home_key}`):** Securely removes only the targeted student's leaf directory and records a `NAS_HOME_ERASED` audit event without touching sibling directories.
+- **FERPA NAS Erasure (`DELETE /api/v1/nas-homes/{home_key}`):** Securely removes only the targeted student's leaf directory across `NAS_HOMES_ROOT` and any validated custom `nas_root` paths configured on that community's topologies or realization profiles (never via query parameters). Unsafe custom roots (relative paths, `..` segments, symlinks, or shallow system paths) are skipped and reported in `skipped_unsafe_roots`. Symlinked leaf directories are rejected with `422 NAS_PATH_INVALID`, and if any root already erased files before another root failed, a `NAS_HOME_ERASED` audit event is still recorded before returning the error.
 
 ## Zero-Trust Egress Policies (`[Admin API]`)
 

@@ -7,7 +7,7 @@ export default defineConfig({
   lang: 'en-US',
   title: 'LabsConnect Documentation',
   description:
-    'End-user guides for Students, Instructors, Teaching Assistants, and Administrators on LabsConnect v2.1.0',
+    'End-user guides for Students, Instructors, Teaching Assistants, and Administrators on LabsConnect v2.3.0',
   cleanUrls: false,
   ignoreDeadLinks: false,
   lastUpdated: false,
@@ -180,6 +180,7 @@ export default defineConfig({
               link: '/reference/keyboard-shortcuts-and-accessibility',
             },
             { text: 'Troubleshooting & FAQs', link: '/reference/troubleshooting-and-faq' },
+            { text: "What's New in LabsConnect v2.3.0", link: '/reference/whats-new-v2-3' },
             { text: "What's New in LabsConnect v2.1.0", link: '/reference/whats-new-v2-1' },
             { text: 'Glossary', link: '/reference/glossary' },
           ],
@@ -198,7 +199,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'LabsConnect v2.1.0 End-User Documentation · WCAG 2.2 AA Accessible',
+      message: 'LabsConnect v2.3.0 End-User Documentation · WCAG 2.2 AA Accessible',
       copyright: 'LabsConnect',
     },
   },

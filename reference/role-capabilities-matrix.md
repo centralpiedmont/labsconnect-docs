@@ -38,7 +38,7 @@ Every tenant-scoped operation is also isolated to your active community so users
 |---|---|---|---|---|---|
 | **My Labs** (`/my-labs`): schedule `ST`/`TEAM`/`OD`/`ILT`, saved labs/configs, grades, sandboxes, worksheets | Own | Own (enrolled) | Own / Staff preview | Full (community) | Full (when targeting community) |
 | **Lab Workspace** (`/lab` / `lab-<slug>`): Console, `/desktop/`, `/ide/`, captures, `.pcap`, `netem` | Own active pods | Own active pods (plus shadow/assist) | Yes | Yes | Yes |
-| Launch **always-available** persistent pods (`Launch Pod`) | Assigned pods | Assigned pods | Assigned / permitted | Full (community) | Full |
+| Launch **always-available** persistent pods (**Open lab**) | Assigned pods | Assigned pods | Assigned / permitted | Full (community) | Full |
 | Access `GRADER_PROBE` isolated devices in `/lab` | **No** (hidden & blocked) | **No** (hidden & blocked) | Yes | Yes | Yes |
 | **Raise Hand Help Queue** (submit/cancel own ticket) | Own | Own (if enrolled) | — | — | — |
 | **Scoreboard** handle opt-in & view peer rankings | Own handle / Class view | Class view | Class view + handle roster | Class view + handle roster | **Excluded** (tenant-only) |

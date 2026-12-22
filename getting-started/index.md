@@ -33,7 +33,7 @@ LabsConnect supports two ways to run labs, depending on how your instructor conf
 
 2. **Always-Available Persistent Pods:**
    - For courses configured with persistent pods, you do not need to book a time slot in advance.
-   - Open **Lab Workspace** (`/lab`) and click **Launch Pod** to wake or start your dedicated pod.
+   - Open **Lab Workspace** (`/lab`) and click **Open lab** to wake or start your dedicated pod.
    - Your disk state persists across sessions, and idle pods hibernate or shut down cleanly and auto-wake when you return.
 
 ### Sessions & Workspace Tools

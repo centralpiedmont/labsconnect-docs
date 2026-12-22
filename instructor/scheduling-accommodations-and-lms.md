@@ -15,7 +15,7 @@ Reservation limits prevent a single student from monopolizing pod capacity while
    - **Max reservation (min)** — Upper limit on reservation length (must be greater than or equal to **Default reservation (min)**).
 4. Click **Save scheduling policy**.
 
-> **Note for Always-Available Persistent Pods:** When a pod is configured as `always_available`, student launches via **Launch Pod** on `/lab` do not consume `Max concurrent reservations` or `Cooldown hours` quotas.
+> **Note for Always-Available Persistent Pods:** When a pod is configured as `always_available`, student launches via **Open lab** on `/lab` do not consume `Max concurrent reservations` or `Cooldown hours` quotas.
 
 ## 2. Confidential Student Accommodations `[Web UI]`
 
@@ -42,7 +42,7 @@ While reservation duration and accommodations are managed in the Web UI, per-cla
 | `idle_suspend_minutes` | Community / class default (set `null` to disable) | Minutes of zero console, desktop, or IDE input before sending a 5-minute idle warning and suspending the session to disk. Active proctored exams, active grading (`QUEUED`, `REBOOTING`, `RUNNING`), and active instructor shadowing are automatically exempt. |
 | `always_available_idle_action` | `hibernate` | For `always_available` persistent pods: `hibernate` suspends guest memory/disk to preserve fast resume, while `shutdown` performs a graceful guest stop. |
 | `idle_shutdown_hours` | Optional (`null` skips) | Hours after hibernation before an `always_available` pod performs a graceful shutdown (discarding RAM while retaining disk state until `retain_until`). |
-| `max_saved_labs_per_student` | `2` | Maximum number of ephemeral saved labs each student can keep via **Save Lab at End**. |
+| `max_saved_labs_per_student` | `2` | Maximum number of ephemeral saved labs each student can keep via **Save and end session**. |
 | `saved_lab_retention_days` | `7` | Days before an unused saved lab expires and its storage is reclaimed. |
 | `max_screenshots_per_session` | Platform default (`0` disables) | Maximum PNG screenshots a student can capture per active session. |
 

@@ -8,8 +8,8 @@ LabsConnect gives you multiple ways to preserve lab progress, collect evidence s
 
 In **Lab Workspace** (`/lab`), the session timer banner below the header shows your remaining time and current session state:
 
-1. **15-minute and 5-minute warnings:** Alert banners appear automatically when `15` minutes and `5` minutes remain in your reservation.
-2. **One-click extension:** When your class policy allows extensions and no next reservation conflicts on your pod, click **Extend session (+N min)** directly in the warning banner to add time without closing your console or desktop.
+1. **15-minute and 5-minute warnings:** Alert banners appear automatically as time runs out, and screen readers hear threshold-only announcements at **15 minutes**, **5 minutes**, **1 minute**, **zero**, and upon session extension (never second by second).
+2. **One-click extension:** Whenever your class policy allows extensions and no next reservation conflicts on your pod, click **Extend session (+N min)** directly in the warning banner to add time without closing your console or desktop. When extensions are unavailable, the banner explains why in plain words.
 
 ### Inactivity Detection, Auto-Suspend & Resume
 
@@ -26,14 +26,18 @@ If you are working on a reservation-free **always-available** persistent pod (`a
 - **Idle warning:** After a period of inactivity, **Lab Workspace** displays an idle warning notice letting you know the pod will hibernate or shut down in about 5 minutes unless activity is detected. Typing in the console, interacting with the graphical desktop or IDE, or clicking to stay active resets the timer.
 - **Hibernate or shutdown:** If idle continues past your class's idle threshold, the pod either hibernates (suspends to disk/memory) or gracefully shuts down according to your class policy—while preserving all your disk state (and skipping automatically if an instructor is shadowing or grading is active).
 - **Deep-idle reclamation:** If a hibernated always-available pod stays unused past the class's deep-idle threshold (configured in hours), LabsConnect performs a graceful shutdown to reclaim host RAM without deleting your files or disk state.
-- **Auto-wake on reconnect:** Whenever you return to `/lab` and click **Launch Pod** (or reconnect), LabsConnect automatically wakes your pod from hibernation or cold-starts it from shutdown with your disk data intact.
+- **Auto-wake on reconnect:** Whenever you return to `/lab` and click **Open lab** (or reconnect), LabsConnect automatically wakes your pod from hibernation or cold-starts it from shutdown with your disk data intact.
 
 ### Saving Ephemeral Labs vs. Ending Without Saving
 
-On non-exam ephemeral Proxmox pods, you choose how to close your session from the session timer banner:
+On non-exam ephemeral Proxmox pods, choose how to close your session from the session timer banner (both actions open a confirmation dialog with **Keep working** focused first):
 
-- **Save Lab at End:** Ends your current reservation while preserving your pod's disks so you can pick up where you left off later.
-- **End Session:** Prompts a confirmation dialog (**End lab session without saving?**) and tears down or resets pod state immediately without saving disks.
+- **Save and end session:** Asks **Save your lab and end the session?**, states how long your devices are kept, and preserves your pod's disks for later resumption under **My Labs → Saved labs**. If you hit your saved-lab limit, the dialog shows a **Go to Saved labs** link.
+- **End session:** Explains what happens to your work based on your pod's persistence policy (ephemeral reset, persistent reset, or persistent retain) and offers **Save and end instead** when saving is allowed. *(Hidden during proctored exams—finish via **Submit exam**.)*
+
+### After a Session Ends
+
+Once your reservation ends, is saved, expires, or has not started yet, a focused **Session outcome panel** (`Session ended`, `Lab saved`, `Time is up`, `Lab not open yet`, or `Exam ended`) appears at the top of `/lab`, console reconnects stop with output left read-only, the graphical desktop closes, and **Back to My Labs** / **View grade** links are displayed.
 
 ### Resuming or Deleting Saved Labs (`/my-labs`)
 
@@ -102,7 +106,7 @@ When your instructor enables **Student Capstone Sandboxes** and sets a class quo
 2. Confirm your **Class ID**, enter a **Sandbox topology name**, set **TTL (minutes)**, and choose a **Profile kind** (`proxmox_vm`, `cml2`, or `containerlab`).
 3. Click **Add Node** to add nodes (up to your class node cap) and pick each node's allowed image, or click the trash icon to remove extra nodes.
 4. Click **Deploy Sandbox**.
-5. Under **Active Sandboxes**, click **Open Lab** to enter `/lab?podId=<id>`—or click **Terminate** and confirm in **Terminate sandbox** when finished to free your active sandbox slot.
+5. Under **Active Sandboxes**, click **Open lab** to enter `/lab?podId=<id>`—or click **Terminate** and confirm in **Terminate sandbox** when finished to free your active sandbox slot.
 
 ## Pseudonymous Class Scoreboards
 

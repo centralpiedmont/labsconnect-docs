@@ -30,7 +30,7 @@ After signing in on `/login` (or returning from campus SSO), you land on **Dashb
 ### Top Action Buttons & Live Banners
 
 - **View calendar** / **Reserve a lab:** Opens **My Labs** (`/my-labs`) to browse open time slots and manage bookings. (Manage passkeys and authenticator apps anytime from your **Account menu → Account security and passkeys** or the **Security** top-bar button.)
-- **Launch Queue Status banner:** Appears automatically at the top of the dashboard when an on-demand launch is waiting for compute capacity (`WAITING_FOR_CAPACITY`), showing your live FIFO queue position and a **Leave queue** button.
+- **Launch Queue Status banner:** Appears automatically at the top of the dashboard when an on-demand launch is waiting for compute capacity (`WAITING_FOR_CAPACITY`), showing **You are number N in line.** and a **Leave the line** button.
 - **Upcoming reservation banner:** Shows the start time and pod ID of your next scheduled reservation, with a **Reservation details** shortcut to **My Labs**.
 
 ### Active Sessions
@@ -51,8 +51,10 @@ The **Upcoming reservations** table shows all `SCHEDULED` reservations (`Reserva
 If your instructor has assigned you reservation-free **always-available** persistent pods (or published On-Demand exercises), the **Always-available pods** panel lets you start a session immediately without booking a calendar slot:
 
 1. Locate an assigned pod in **Always-available pods** (for example, `demo-linux-pod-01`) or select **My Labs** to browse enrolled exercises.
-2. Click **Open Lab** / **Launch**.
+2. Click **Open lab** / **Launch**.
 3. LabsConnect calls the pod launch endpoint and takes you directly to your live **Lab Workspace** (`/lab`, or your signed `lab-<slug>` URL).
+
+*(Proctored exam reservations display a **Proctored exam** badge with an **Open exam** button that opens the guided exam start page at `/exam/:reservationId`.)*
 
 ### Recent Grades & Reminders
 

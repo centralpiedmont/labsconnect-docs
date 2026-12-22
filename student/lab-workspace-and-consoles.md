@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- An active lab session launched from **Dashboard** (`/`), **My Labs** (`/my-labs`), an LMS assignment link, or **Launch Pod** for an always-available persistent pod.
+- An active lab session launched from **Dashboard** (`/`), **My Labs** (`/my-labs`), an LMS assignment link, or **Open lab** for an always-available persistent pod.
 
 ## Workspace Layout at a Glance
 
@@ -12,9 +12,9 @@
 
 *The console-first **Lab Workspace** layout (`/lab`) adapts automatically to your pod's enabled capabilities—pairing optional guide/task/worksheet cards on the left with device pills, capability-gated tool tabs, and the live console on the right.*
 
-1. **Compact Workspace Header:** Displays the course/pod badge, exercise or pod title, remaining session time (when bounded by a reservation), **Collapse Guide / Show Guide** (only when left-rail panels apply), **Quick Switch (`⌘K`)**, the **Workspace controls** keyboard focus landmark, **Launch Pod** (for `always_available` pods without a topology drawer), **AI Assistant** (when enabled and not in an exam), **Raise hand** (when Help Queue is enabled), and **Submit for grading** (when live grading is configured).
-2. **Session Lifecycle Strip:** A sleek bar directly beneath the header showing live countdown status, **Save Lab at End** / **End Session** buttons (when in a reservation), and high-contrast alert banners when expiry warnings (**Extend session**), idle warnings (**Keep session active**), or **Resume Suspended Lab** apply.
-3. **Capability-Gated Resizable Left Rail (Guide & Progress):** Appears only when your lab configures a **Lab guide**, **Live grading / Task checklist**, or **Interactive Worksheets** (displaying plain-language feedback badges such as **Hints enabled**, **Score only**, or **Full feedback** alongside friendly question-type labels). On desktop (`>= 1024 px`), drag or focus the vertical split handle (`ArrowLeft` / `ArrowRight`) to resize the rail or collapse it via **Collapse Guide** / **`Ctrl+K`**. When none of those panels apply (such as a standalone Linux CLI VM), the left rail and toggle are omitted so your console or desktop occupies **100% of the workspace width**.
+1. **Compact Workspace Header:** Displays the course/pod badge, exercise or pod title, remaining session time (or **Session ended** once finished), **Collapse Guide / Show Guide** (only when left-rail panels apply), **Quick Switch (`⌘K`)**, the **Lab controls** keyboard focus landmark, **Open lab** (for `always_available` pods without a topology drawer), **AI Assistant** (when enabled and not in an exam), **Raise hand** (when Help Queue is enabled), and **Submit for grading** (**Submit exam** in exam mode, which opens a confirmation dialog and reads **Grading...** until complete).
+2. **Session Lifecycle Strip & Outcome Panel:** Directly beneath the header, a sleek bar shows live countdown status (announced to screen readers only at **15 min**, **5 min**, **1 min**, **zero**, and extensions), **Save and end session** / **End session** buttons (hidden for **End session** in proctored exams), and high-contrast banners for expiry warnings (**Extend session**), idle warnings (**Keep session active**), or **Resume Suspended Lab**. Once a reservation ends, is saved, expires, or has not started yet, a focused **Session outcome panel** replaces active controls, stops console reconnects (keeping output read-only), closes the graphical desktop, hides **Submit**, **Raise hand**, **Check**, **Send to console**, and **Capture**, and offers **Back to My Labs** / **View grade**.
+3. **Capability-Gated Resizable Left Rail (Guide & Progress):** Appears only when your lab configures a **Lab guide**, **Live grading / Task checklist**, or **Interactive Worksheets** (displaying plain-language feedback badges such as **Hints enabled**, **Score only**, or **Full feedback** alongside friendly question-type labels). On desktop (`>= 1024 px`), drag or focus the vertical split handle (`ArrowLeft` / `ArrowRight`) to resize the rail or collapse it via **Collapse Guide** / **`Ctrl+K`**. When none of those panels apply (such as a standalone Linux CLI VM), the left rail and toggle are omitted so your console or desktop occupies **100% of the workspace width**. On phones, tablets, and a laptop zoomed to 200 to 400 percent (below `1024 px`), the guide and the console stack one above the other instead: the guide comes first, with a **Skip to lab devices** link at its top, then the pod devices and console, then the tools dock. Nothing overlaps or scrolls sideways, and zooming or resizing across `1024 px` keeps the same console connection and scrollback.
 4. **Right Primary Stage (Console-First):** Opens directly with a unified toolbar showing **Pod devices** on the left and capability-gated **Workspace tools** tabs on the right—showing **Serial / CLI Console**, **Graphical Desktop** (only when at least one device supports RDP/VNC), **Browser IDE** (only when a browser IDE device exists), and **Scoreboard** (only when enabled on the class). Clipboard/file-transfer policy and RDP audio controls appear inside the **Graphical Desktop** tab rather than beneath CLI consoles. When you visit `/lab` without an active session or pod URL, LabsConnect opens the **Lab Chooser** listing your active reservations and assigned always-available pods.
 5. **Tools Dock & Slide-Over Drawers:** A calm dock bar below the primary stage opens only the drawers supported by your lab: **Topology** (multi-device topologies), **Network Tools** (**Link Unplug & Network Conditions** hidden in exam mode + **Link Packet Capture** when enabled), **Screenshots** (when class screenshot quota `> 0`), and **Collab & Help** (**Raise Hand Help Queue** and, strictly for `TEAM` pods, live teammate focus and shared scratchpad). Press **`Escape`** to close any drawer and return keyboard focus to its dock button.
 6. **Quick Switcher (`Ctrl+K` / `Cmd+K`):** Opens a keyboard-navigable search dialog filtered strictly to your enabled devices, panes, tool drawers, and workspace actions.
@@ -25,7 +25,8 @@ Switch active devices at any time from the **Pod devices** button group at the t
 
 1. Open **Topology** (when available) from the **Tools** dock bar and click any device node—or tab to the **Pod devices** button group at the top of the right stage and press **`Enter`** or **`Space`**—to select a device (for example, `R1 · Router`, `SW1 · Switch`, or `PC1 · Windows Desktop`).
 2. When a lab designates a primary jump host or workstation, LabsConnect connects your initial console to that workstation automatically as soon as the workspace opens.
-3. Switching devices updates the active console target and notifies teammates in `TEAM` pods of which device you are focusing on.
+3. Below the diagram, two accessible tables present the same topology as text: **Connections** (Device, Interface, Connects to, Remote interface, Link type, plus link Status when network tools are enabled) and **Devices** (type and **Open console** button). Hidden `GRADER_PROBE` nodes and their links are excluded from both tables.
+4. Switching devices updates the active console target and notifies teammates in `TEAM` pods of which device you are focusing on.
 
 ::: info Hidden Grading Probes
 If your lab topology includes an automated `GRADER_PROBE` node, it is intentionally hidden from student and TA workspaces. Only student-accessible devices appear in **Topology** and **Pod devices**.
@@ -71,11 +72,11 @@ Whenever you resize your browser window, change **Console font scale**, or toggl
 Because an active terminal sends `Tab` and `Escape` keystrokes directly to the lab device:
 
 1. Press **`Ctrl+Alt+Esc`** at any time while typing in the console.
-2. Keyboard focus exits the terminal cleanly and lands on the **Workspace controls** button in the Lab Workspace header so you can continue navigating the page by keyboard.
+2. Keyboard focus exits the terminal cleanly and lands on the **Lab controls** button in the Lab Workspace header so you can continue navigating the page by keyboard.
 
 ### Live CLI Output Transcript
 
-For screen-reader users, **Live CLI Output Transcript** (`Screen-reader live log`) streams incoming console lines in a `role="log"` live region with ANSI color/control sequences stripped. It stays visually hidden (`sr-only`) to keep the console stage uncluttered until you toggle **Screen reader mode** on, at which point it expands visually beneath the terminal so you can also tab to it and review previous lines.
+For screen-reader users, **Live CLI Output Transcript** (`role="log"`) acts as the single announcer when **Screen reader mode** is enabled (`xterm.js`'s native screen-reader mode stays off so nothing is announced twice). It merges typed echo into full lines, re-announces lines rewritten by the device (such as `--More--` pager replacements or paused `ping` output), keeps the latest 200 ANSI-stripped lines, and skips already-displayed lines after reconnects. While **Screen reader mode** is off, the transcript stays hidden and silent (`aria-live="off"`).
 
 ### On-Screen Touch Key Bar
 

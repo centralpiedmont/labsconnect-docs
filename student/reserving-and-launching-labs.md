@@ -5,7 +5,7 @@ Depending on how your course is set up, you will either schedule and launch a **
 ## Prerequisites
 
 - An active LabsConnect account enrolled in your course section (see [Signing In, SSO, Passkeys & Account Security](/getting-started/sign-in-and-security) or [Launching Labs from Your LMS (LTI 1.3 & LTI 1.1)](/getting-started/lms-launch-overview)).
-- For **TEAM (Group)** reservations, your instructor must have already assigned you to a Lab Team in the class.
+- For **With my team** (`TEAM`) reservations, your instructor must have already assigned you to a Lab Team in the class.
 
 ## Understanding Reservation Modes
 
@@ -13,10 +13,10 @@ On **My Labs** (`/my-labs`), the **Schedule a lab** calendar lets you select one
 
 | Mode | Full Label | When to Use |
 |---|---|---|
-| **`ST`** | `ST (Self-Timed)` | Individual self-paced lab work scheduled on a future or immediate time slot. |
-| **`TEAM`** | `TEAM (Group)` | Shared lab session for members of your assigned Lab Team on a shared team pod. |
-| **`OD`** | `OD (On-Demand)` | Immediate lab session launched when compute capacity is available (including on-demand LMS assignment links). |
-| **`ILT`** | `ILT (Instructor-Led)` | Instructor-led class blocks coordinated during live sessions. |
+| **`ST`** | **On my own** (`ST`) | Individual self-paced lab work scheduled on a future or immediate time slot. |
+| **`TEAM`** | **With my team** (`TEAM`) | Shared lab session for members of your assigned Lab Team on a shared team pod. |
+| **`OD`** | **On demand** (`OD`) | Immediate lab session launched when compute capacity is available (including on-demand LMS assignment links). |
+| **`ILT`** | **Class session** (`ILT`) | Instructor-led class blocks coordinated during live sessions. |
 
 ### Class Scheduling Rules
 
@@ -38,12 +38,25 @@ If your instructor has granted you extended time (`1.00`–`3.00`x) or extra att
 
 *The **My Labs** page (`/my-labs`) showing your assigned pods, weekly rolling slot picker populated with your enrolled exercises, and active reservation launch controls.*
 
-### Book a Time Slot
+### Book a Time Slot (Select, Review, Confirm)
+
+Booking takes three steps—nothing is booked until you confirm in the **Review reservation** dialog:
 
 1. Open **My Labs** (`/my-labs`) from the top navigation bar.
-2. In the **Schedule a lab** card, select an enrolled **Exercise / Lab** from your active courses and choose a **Mode** (`ST`, `TEAM`, `OD`, or `ILT`).
-3. Click any **Open** time slot across the upcoming 7-day rolling schedule grid—or click **Reserve a lab** at the top right to book the currently selected slot.
-4. A confirmation banner appears showing your new reservation ID, mode, and duration, and the booking appears in the reservation list below the calendar.
+2. In the **Schedule a lab** card, choose a **Lab** from your active courses and select a **Mode** (**On my own**, **With my team**, **On demand**, or **Class session**).
+3. Click an open time slot in the upcoming 7-day grid—it is marked **Selected** and nothing is booked yet. Times already started are marked **Past**, and your own overlapping bookings appear as **Your lab: *lab name***.
+4. Click **Reserve a lab** to open **Review reservation**. Check the lab, pod, date/time, mode, and **Duration** list, then click **Reserve** (or **Change** to return to the grid with your time still selected). While saving, the button reads **Reserving...** and the grid stays disabled so a second click cannot double-book.
+5. A confirmation message appears (for example, `Booked: Lab 6: OSPF, Tue, Dec 22 at 10:00 AM for 2 hours.`), and focus moves to the new row under **Your bookings**.
+
+*(While loading, **My Labs** displays **Loading labs...** and disables booking until data arrives; if part of the page fails to load, **We could not load your labs** or **Some of this page did not load** appears with a **Try again** button and a **Reference:** line instead of misleading empty states.)*
+
+### Proctored Exams (`/exam/:reservationId`)
+
+Proctored exam reservations display a **Proctored exam** badge on **Dashboard** and **My Labs**, with an **Open exam** button instead of **Launch**. Opening `/exam/:reservationId` shows:
+
+1. The scheduled start window, duration, and **Exam rules** (console recording, desktop recording when enabled, Safe Exam Browser requirement, held grades, disabled clipboard/file transfers, and final submission).
+2. An **Environment check** verifying Safe Exam Browser and network allowlist requirements, with a **Check again** button if a check fails.
+3. A required recording acknowledgement checkbox that enables **Start exam** only after all checks pass (plus **Cancel exam booking** if you need to cancel beforehand). Inside an exam workspace, **End session** is hidden so you finish through **Submit exam**.
 
 ### Launch or Re-Enter a Reservation
 
@@ -70,10 +83,10 @@ For courses configured with individual persistent practice or project pods (`alw
 ### How to Launch an Always-Available Pod
 
 1. Find your assigned persistent pod (for example, `demo-linux-pod-01`) on **Dashboard** (`/`), **My Labs** (`/my-labs`), or the **Lab Chooser** at `/lab`.
-2. Click **Open Lab** (or, inside a multi-device **Lab Workspace**, click **Launch Pod** in the workspace header or **Topology** drawer).
+2. Click **Open lab** (including inside the workspace header or **Topology** drawer for multi-device always-available pods).
 3. What happens next depends on your pod's current state:
    - **First launch:** LabsConnect checks compute admission capacity, assigns your persistent workspace session without creating a reservation or counting against your class reservation limits (`max concurrent` or `cooldown`), and provisions your devices.
-   - **Subsequent launches (auto-wake on reconnect):** If your pod was hibernated or gracefully shut down after sitting idle, clicking **Launch Pod** or reconnecting automatically wakes your pod and restores your workspace with all saved disk contents intact.
+   - **Subsequent launches (auto-wake on reconnect):** If your pod was hibernated or gracefully shut down after sitting idle, clicking **Open lab** or reconnecting automatically wakes your pod and restores your workspace with all saved disk contents intact.
    - **If capacity is temporarily full:** When launch queueing is enabled on your class, your pod launch enters the capacity queue (`WAITING_FOR_CAPACITY`) and starts automatically when capacity frees up.
 
 ::: note Scope of Always-Available Pods
@@ -87,13 +100,13 @@ When all compute hosts or vendor licenses for a class are temporarily busy durin
 ### What to Expect While Queued
 
 1. A blue **Launch Queue Status** banner appears on **Dashboard** (`/`) showing:
-   - **`Queue position #N of Total`**
+   - **You are number N in line.**
    - **`WAITING_FOR_CAPACITY`** status badge
    - A **`Live`** (real-time WebSocket) or **`Standard`** (periodic refresh) connection badge
    - The remaining wait time before automatic timeout (default maximum is `15` minutes, configurable per class)
 2. Requests on the same compute backend are admitted strictly in **first-in, first-out (FIFO)** order—later requests cannot jump ahead of yours.
 3. As soon as a pod or compute slot opens, your reservation is promoted automatically and a confirmation banner notifies you that it is ready to launch.
-4. To withdraw from the queue at any time, click **Leave queue**. If capacity does not open before the maximum queue window expires, the queued launch expires automatically (`CAPACITY_QUEUE_TIMEOUT`).
+4. To withdraw from the queue at any time, click **Leave the line**. If capacity does not open before the maximum queue window expires, the queued launch expires automatically (`CAPACITY_QUEUE_TIMEOUT`).
 
 ## Managing Reminders & Personal Calendar Feeds
 

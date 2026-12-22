@@ -95,7 +95,7 @@ Instructors can open **Pods** (`/pods`) to manage class-assigned pods, pre-warm 
 | **`Recover` (`ERROR` → `OFFLINE`)** | **No** *(admin-only)* | Restricted to `community_admin` and `system_admin`. |
 | **Pod CRUD & Persistence Policy (`Save policy`)** | **No** *(admin-only)* | Creating, editing, deleting pods, or changing `EPHEMERAL` / `PERSISTENT_RESET` / `PERSISTENT_RETAIN` requires `community_admin` or `system_admin` (`MASTER` pods require `system_admin`). |
 
-> **Always-Available Persistent Pods `[Admin API / MCP]`:** To enable reservation-free **Launch Pod** access for an individual student on a `PERSISTENT_RETAIN` pod with a future `retain_until` deadline, an instructor or administrator calls `PUT /api/v1/pods/{id}/always-available`.
+> **Always-Available Persistent Pods `[Admin API / MCP]`:** To enable reservation-free **Open lab** access for an individual student on a `PERSISTENT_RETAIN` pod with a future `retain_until` deadline, an instructor or administrator calls `PUT /api/v1/pods/{id}/always-available`.
 
 ## 5. Learning Outcomes, Integrity Queue, Recordings, Skills & xAPI
 

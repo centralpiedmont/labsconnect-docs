@@ -9,7 +9,7 @@ This guide covers product-level administration choices for **Packet Tracer evalu
 
 ## Choosing a Packet Tracer Evaluation Mode
 
-LabsConnect `v2.1.0` provides two complementary paths for Packet Tracer (`.pka`, `.pkt`, `.pkz`) labs—a **vendor-free default** and an **optional licensed Packet Tracer 9.0 pool**:
+LabsConnect `v2.3.0` provides two complementary paths for Packet Tracer (`.pka`, `.pkt`, `.pkz`) labs—a **vendor-free default** and an **optional licensed Packet Tracer 9.0 pool**:
 
 | Capability | Vendor-Free Static + Batfish (`--profile batfish`) | Optional Licensed PT 9.0 Pool (`--profile pt-grading`) |
 |---|---|---|

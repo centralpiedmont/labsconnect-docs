@@ -31,7 +31,7 @@ Administrators manage day-to-day pod inventory, recovery, checkpoints, ACLs, pre
 
 ## Enabling Always-Available Persistent Pods (`[Admin API]`)
 
-Reservation-free **always-available persistent pods** allow individual learners to open **Lab Workspace** (`/lab`) and click **Launch Pod** at any time without booking a calendar slot or consuming class reservation quotas.
+Reservation-free **always-available persistent pods** allow individual learners to open **Lab Workspace** (`/lab`) and click **Open lab** at any time without booking a calendar slot or consuming class reservation quotas.
 
 ### Eligibility Rules & Configuration
 

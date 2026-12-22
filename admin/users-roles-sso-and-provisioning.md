@@ -78,7 +78,7 @@ Interactive `community_admin` and `system_admin` sessions (never API keys) manag
 
 - **LDAPS / StartTLS (`ldap`):** Requires TLS (never plaintext unencrypted LDAP) and stores `secrets.bind_password` envelope-encrypted. Directory authentication is served strictly via `POST /api/v1/auth/ldap/{community_slug}/login`—it is **not** wired to the browser `/login` form (which checks local password hashes via `POST /api/v1/auth/login`) and is not returned as a public sign-in button from `GET /api/v1/auth/providers?community_slug=<slug>`. Use **OIDC** or **SAML 2.0** for browser-based campus SSO on `/login`.
 - **SAML 2.0 (`saml`):** Validates XML signatures, audience, assertion timestamps, and replay protection (`POST /api/v1/auth/saml/{community_slug}/acs`); exposes SP metadata at `GET /api/v1/auth/saml/{provider_id}/metadata` and login initiation at `GET /api/v1/auth/saml/{provider_id}/login`.
-- **OpenID Connect (`oidc`):** Supports authorization code + PKCE login (`GET /api/v1/auth/oidc/{provider_id}/authorize` and `callback`) returning through `/auth/sso-callback`.
+- **OpenID Connect (`oidc`):** Supports authorization code + PKCE login (`GET /api/v1/auth/oidc/{provider_id}/authorize` and `callback`) returning through `/auth/sso-callback`. The issuer, authorization, token and JWKS URLs must use HTTPS and name hosts that resolve to public addresses; a private, loopback or internal host is refused with `422 INVALID_OIDC_CONFIG`. If your identity provider sits on a campus-private network, ask the platform operator to add its hostnames to `OIDC_PRIVATE_HOST_ALLOWLIST`; community admins cannot bypass this check.
 - **No Cross-Tenant Auto-Linking or `system_admin` Federation:** Email addresses never auto-link accounts across communities, and any SSO claim attempting to log into or provision a `system_admin` account is blocked. Secondary identity linking within the same community uses `POST /api/v1/auth/identities/link`.
 
 ## Automated Provisioning via SCIM 2.0 (`[Admin API]`)
@@ -88,6 +88,7 @@ LabsConnect exposes RFC 7643/7644 SCIM 2.0 endpoints at `/scim/v2/Users` for aut
 - **Authentication:** Requires a community API key bearing the `scim` scope, passed via `Authorization: Bearer <key>` or `X-API-Key: <key>`.
 - **Operations:** Supports `GET /scim/v2/Users` (with `filter`, `startIndex`, `count`), `POST /scim/v2/Users`, `GET /scim/v2/Users/{id}`, `PUT /scim/v2/Users/{id}`, `PATCH /scim/v2/Users/{id}`, and `DELETE /scim/v2/Users/{id}`.
 - **Safeguards:** Cross-community access is impossible because the SCIM API key binds strictly to its issuing community. Setting `active: false` or deleting via SCIM revokes active sessions and refresh tokens immediately. Existing `system_admin` accounts cannot be modified or deactivated through SCIM.
+- **Deleted Users:** A deleted user disappears from SCIM, and the `userName` can be used again. If the account has enrollments or grades, LabsConnect keeps it deactivated. When the same person is provisioned again with the same `externalId`, they get their old account back. Without a matching `externalId`, LabsConnect creates a new, empty account. Deleting through SCIM does not erase personal data; use [account anonymization](/admin/security-privacy-and-egress) for that.
 
 ## Personal Passkeys & TOTP Authenticators (`[Web UI]` `/account/security`)
 
@@ -95,7 +96,7 @@ Any user—including administrators—manages personal MFA credentials in the We
 
 1. Click **Security** in the top navigation bar (or open `/account/security`).
 2. Under **Passkeys & Multi-Factor Authenticators**, enter an optional **Authenticator label** (such as `Work Laptop Passkey` or `YubiKey 5C`) and click **Register a Passkey** to enroll a FIDO2/WebAuthn passkey or hardware security key.
-3. Click **Add TOTP App**, copy the **Secret key** into your authenticator app, enter the 6-digit **Verification code**, and click **Verify TOTP**.
+3. Click **Add TOTP App**, scan the QR code (or expand **Can't scan? Enter this key instead** and copy the **Setup key**), enter the 6-digit code, and click **Verify code**.
 4. Use **Rename** or **Remove** beside existing authenticators to maintain backups.
 
 ## Scoped, CIDR-Restricted API Keys (`[Admin API]`)

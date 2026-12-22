@@ -4,7 +4,7 @@ In addition to serial and SSH consoles, LabsConnect provides same-origin graphic
 
 ## Prerequisites
 
-- An **active** lab session launched from **Dashboard** (`/`), **My Labs** (`/my-labs`), your LMS, or **Launch Pod** (for an always-available pod). Opening `/desktop/` without an active session prompts you to launch your reservation first.
+- An **active** lab session launched from **Dashboard** (`/`), **My Labs** (`/my-labs`), your LMS, or **Open lab** (for an always-available pod). Opening `/desktop/` without an active session prompts you to launch your reservation first.
 - A workstation device in your pod (typically a `WINDOWS_HOST` running RDP or a `LINUX_HOST` / `DEVOPS_IDE` running VNC or browser IDE).
 
 ## Opening a Graphical Desktop (`/desktop/`)
@@ -29,7 +29,7 @@ Use the desktop toolbar above the frame to customize your view:
 
 ### Escaping Focus with `Ctrl+Alt+Esc`
 
-When working inside the remote desktop frame, keystrokes such as `Tab` and `Alt+Tab` go to the guest OS. To return keyboard focus to the LabsConnect web interface at any time, press **`Ctrl+Alt+Esc`**. Focus moves immediately out of the desktop frame onto **Workspace controls** in the header.
+When working inside the remote desktop frame, keystrokes such as `Tab` and `Alt+Tab` go to the guest OS. To return keyboard focus to the LabsConnect web interface at any time, press **`Ctrl+Alt+Esc`**. Focus moves immediately out of the desktop frame onto **Lab controls** in the header.
 
 ## Desktop Clipboard & File Transfer Policy
 

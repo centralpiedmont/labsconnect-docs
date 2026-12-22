@@ -1,6 +1,6 @@
 # Glossary
 
-Plain-language definitions of terms used throughout LabsConnect `v2.1.0`.
+Plain-language definitions of terms used throughout LabsConnect `v2.3.0`.
 
 ---
 
@@ -13,7 +13,7 @@ Confidential, class-specific adjustments configured by an instructor or administ
 The LTI 1.3 standard used by LabsConnect to automatically deliver graded lab, worksheet, and exam scores back to an LMS gradebook (including `PendingManual` status when instructor review is required).
 
 **Always-Available Pod**
-An individual persistent pod (`PERSISTENT_RETAIN` with a future retention date) configured so an assigned student can click **Launch Pod** directly in **Lab Workspace** (`/lab`) without scheduling a reservation slot. Idle always-available pods hibernate or shut down cleanly and auto-wake on return.
+An individual persistent pod (`PERSISTENT_RETAIN` with a future retention date) configured so an assigned student can click **Open lab** directly in **Lab Workspace** (`/lab`) without scheduling a reservation slot. Idle always-available pods hibernate or shut down cleanly and auto-wake on return.
 
 **Audit Chain (Tamper-Evident Audit Log)**
 A chronological, SHA-256 hash-chained log of security, administrative, grading, and classroom control events viewed in **Analytics** (`/analytics`), where administrators can click **Verify audit chain** to confirm log integrity.
@@ -157,7 +157,7 @@ Verifiable digital credentials earned by learners upon meeting **Achievement Rul
 A phishing-resistant FIDO2/WebAuthn credential (such as Touch ID, Face ID, Windows Hello, or a hardware security key) enrolled in **Security & Authenticators** (`/account/security`) for passwordless sign-in on `/login`.
 
 **Persistence Policy**
-The disk-retention behavior configured on a pod: `EPHEMERAL` (discarded at session end unless saved via **Save Lab at End**), `PERSISTENT_RESET` (persists across sessions until reset to `GOLDEN`), or `PERSISTENT_RETAIN` (assigned persistent student pods with a retention expiration date).
+The disk-retention behavior configured on a pod: `EPHEMERAL` (discarded at session end unless saved via **Save and end session**), `PERSISTENT_RESET` (persists across sessions until reset to `GOLDEN`), or `PERSISTENT_RETAIN` (assigned persistent student pods with a retention expiration date).
 
 **Pester / Testinfra**
 Declarative automated assessment frameworks used in Tier-2 **Custom Evaluation Suites**—**Testinfra** (Python/pytest) for Linux/Red Hat systems and **Pester** (PowerShell) for Windows Server/Client systems.

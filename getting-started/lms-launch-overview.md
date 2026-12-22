@@ -18,6 +18,9 @@ Your instructor or LMS administrator chooses whether an assignment opens inside 
 
 - **New-tab (top-level) launches** open the full LabsConnect interface, including the top navigation bar, **My Labs**, **Lab Workspace**, or **Studio**.
 - **Embedded (iframe) launches** open a streamlined view inside your LMS window (such as `/lti-embed/my-labs`, `/lti-embed/studio`, or an embedded **Lab Workspace**). LabsConnect uses partitioned cookies (CHIPS) and LTI Platform Storage recovery so modern browsers with strict third-party cookie controls still launch reliably inside an iframe.
+  - Embedded **My Labs** links support `?exercise_id=<id>` to pre-select an assignment lab and carry embed mode through launch and return links.
+  - If an LMS session exchange fails (after one automatic retry) or expires inside an iframe, LabsConnect displays **Your course link has expired** inside the frame rather than redirecting to `/login`, and hides role-gated navigation while signed out.
+  - Embedded **Studio** (`/lti-embed/studio`) is restricted to instructors and administrators.
 
 ::: tip Pop-Out Consoles & Desktops
 Even when launched inside an LMS iframe, you can use **Pop out** or **Full screen** inside the **Lab Workspace** to work comfortably in a larger window (make sure pop-ups are allowed for your LabsConnect site if your browser blocks the new window).

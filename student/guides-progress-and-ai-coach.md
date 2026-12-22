@@ -63,8 +63,9 @@ When your rubric uses **`HINTS_ONLY`** (default) or **`FULL_REVEAL`**, click **S
 When you are ready for official grading and LMS score sync:
 
 1. Verify your work is saved cleanly on your devices (for example, `write memory` / `copy running-config startup-config` on network devices, or persistent firewall/service rules on Linux and Windows hosts).
-2. Click **Submit for grading** in the **Lab Workspace** header.
-3. Follow the live **Grading phase** stepper in the left pane as it advances automatically:
+2. Click **Submit for grading** (**Submit exam** in a proctored exam) in the **Lab Workspace** header.
+3. Confirm in the dialog (**Keep working** has focus first; attempt counts appear once known, and exams note that work cannot be changed after submitting). While running, the button stays disabled and reads **Grading...**.
+4. Follow the live **Grading phase** stepper in the left pane as it advances automatically—when complete, a polite status notice summarizes your score with a **See task results** button:
    1. **`QUEUED`** — Submission accepted and queued for evaluation.
    2. **`REBOOTING`** *(when reboot verification is required)* — Lab VMs reboot to confirm configuration persistence across restarts.
    3. **`WAITING_QGA`** *(when reboot verification is required)* — Waiting for guest agents to report ready after boot.

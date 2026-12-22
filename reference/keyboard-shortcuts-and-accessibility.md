@@ -25,7 +25,7 @@ Interactive terminal emulators (`xterm.js`) and remote desktop iframes (`/deskto
 
 | Shortcut | Where It Works | Action |
 |---|---|---|
-| **`Ctrl+Alt+Esc`** | **Serial / CLI Console**, **Graphical Desktop (`/desktop/`)**, and Instructor **Shadow** console | Releases keyboard capture from the terminal or desktop iframe and moves focus to the visible **Workspace controls** target in the **Lab Workspace** header (and announces the focus move to screen readers). |
+| **`Ctrl+Alt+Esc`** | **Serial / CLI Console**, **Graphical Desktop (`/desktop/`)**, and Instructor **Shadow** console | Releases keyboard capture from the terminal or desktop iframe and moves focus to the visible **Lab controls** target in the **Lab Workspace** header (and announces the focus move to screen readers). |
 
 ::: tip When Using Pop-Out Windows
 If you open a console or desktop in a separate window using **Pop out**, use your browser or operating system window switcher (`Alt+Tab` on Windows/Linux or `Cmd+~` / `Cmd+Tab` on macOS) to return to the main **Lab Workspace** window.
@@ -84,8 +84,9 @@ Every keyboard action also has an explicit single-pointer control in **Keyboard 
 
 Inside the **Serial / CLI Console** toolbar:
 
-- **Screen reader mode:** Enables structured screen-reader DOM rendering in the terminal emulator.
-- **Live CLI Output Transcript:** Renders a clean, ANSI-stripped `role="log"` transcript directly below the terminal so screen readers and braille displays can read incoming device output reliably.
+- **Screen reader mode:** Enables the single-announcer, line-buffered **Live CLI Output Transcript** (`role="log"`) beneath the terminal and makes it a `Tab` stop (merging typed echo, re-announcing `--More--` pager replacements and paused output, and skipping repeated lines after reconnects).
+- **Live CLI Output Transcript:** Keeps the latest 200 ANSI-stripped lines; stays hidden and silent (`aria-live="off"`) until **Screen reader mode** is turned on.
+- **Topology Connections & Devices tables:** Inside the **Topology** drawer, **Connections** and **Devices** tables mirror the diagram as accessible text with **Open console** buttons for each device.
 - **Console font scale** (**Decrease text size** / **Increase text size** / percentage selector `100%`–`200%`): Adjusts terminal text independently of the global UI text scale.
 - **Copy** / **Paste:** Dedicated accessible toolbar buttons for clipboard interaction.
 
